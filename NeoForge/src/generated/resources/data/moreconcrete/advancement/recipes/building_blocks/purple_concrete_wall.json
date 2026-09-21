@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "moreconcrete:purple_concrete_wall"
+        "recipes": "moreconcrete:purple_concrete_wall"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

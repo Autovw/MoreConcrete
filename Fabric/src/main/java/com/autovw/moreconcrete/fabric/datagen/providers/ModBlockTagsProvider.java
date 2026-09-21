@@ -22,48 +22,6 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider
     @Override
     protected void addTags(HolderLookup.Provider provider)
     {
-        // Slabs
-        tag(ModTags.MOD_SLABS)
-                .add(ModBlocks.WHITE_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.ORANGE_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.MAGENTA_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.LIGHT_BLUE_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.YELLOW_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.LIME_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.PINK_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.GRAY_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.LIGHT_GRAY_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.CYAN_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.PURPLE_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.BLUE_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.BROWN_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.GREEN_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.RED_CONCRETE_SLAB.builtInRegistryHolder().key())
-                .add(ModBlocks.BLACK_CONCRETE_SLAB.builtInRegistryHolder().key());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.MOD_SLABS);
-        tag(BlockTags.SLABS).addTag(ModTags.MOD_SLABS);
-
-        // Stairs
-        tag(ModTags.MOD_STAIRS)
-                .add(ModBlocks.WHITE_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.ORANGE_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.MAGENTA_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.LIGHT_BLUE_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.YELLOW_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.LIME_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.PINK_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.GRAY_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.LIGHT_GRAY_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.CYAN_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.PURPLE_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.BLUE_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.BROWN_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.GREEN_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.RED_CONCRETE_STAIRS.builtInRegistryHolder().key())
-                .add(ModBlocks.BLACK_CONCRETE_STAIRS.builtInRegistryHolder().key());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.MOD_STAIRS);
-        tag(BlockTags.STAIRS).addTag(ModTags.MOD_STAIRS);
-
         // Walls
         tag(ModTags.MOD_WALLS)
                 .add(ModBlocks.WHITE_CONCRETE_WALL.builtInRegistryHolder().key())

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "moreconcrete:light_gray_concrete_button_from_light_gray_concrete_stonecutting"
+        "recipes": "moreconcrete:light_gray_concrete_button_from_light_gray_concrete_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

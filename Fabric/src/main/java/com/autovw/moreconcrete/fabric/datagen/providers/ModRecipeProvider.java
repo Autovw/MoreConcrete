@@ -3,14 +3,17 @@ package com.autovw.moreconcrete.fabric.datagen.providers;
 import com.autovw.moreconcrete.fabric.core.ModBlocks;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.recipes.*;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 
@@ -27,86 +30,14 @@ public class ModRecipeProvider extends FabricRecipeProvider
     }
 
     @Override
-    protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput recipeOutput)
+    protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, BootstrapContext<Recipe<?>> recipeContext, BootstrapContext<Advancement> advancementContext)
     {
-        return new RecipeProvider(provider, recipeOutput)
+        return new RecipeProvider(recipeContext, advancementContext)
         {
             @Override
             public void buildRecipes()
             {
                 HolderLookup.RegistryLookup<Item> registryLookup = provider.lookupOrThrow(Registries.ITEM);
-
-                // Slabs
-                concreteSlab(registryLookup, output, ModBlocks.WHITE_CONCRETE_SLAB, Blocks.CONCRETE.white());
-                concreteSlab(registryLookup, output, ModBlocks.ORANGE_CONCRETE_SLAB, Blocks.CONCRETE.orange());
-                concreteSlab(registryLookup, output, ModBlocks.MAGENTA_CONCRETE_SLAB, Blocks.CONCRETE.magenta());
-                concreteSlab(registryLookup, output, ModBlocks.LIGHT_BLUE_CONCRETE_SLAB, Blocks.CONCRETE.lightBlue());
-                concreteSlab(registryLookup, output, ModBlocks.YELLOW_CONCRETE_SLAB, Blocks.CONCRETE.yellow());
-                concreteSlab(registryLookup, output, ModBlocks.LIME_CONCRETE_SLAB, Blocks.CONCRETE.lime());
-                concreteSlab(registryLookup, output, ModBlocks.PINK_CONCRETE_SLAB, Blocks.CONCRETE.pink());
-                concreteSlab(registryLookup, output, ModBlocks.GRAY_CONCRETE_SLAB, Blocks.CONCRETE.gray());
-                concreteSlab(registryLookup, output, ModBlocks.LIGHT_GRAY_CONCRETE_SLAB, Blocks.CONCRETE.lightGray());
-                concreteSlab(registryLookup, output, ModBlocks.CYAN_CONCRETE_SLAB, Blocks.CONCRETE.cyan());
-                concreteSlab(registryLookup, output, ModBlocks.PURPLE_CONCRETE_SLAB, Blocks.CONCRETE.purple());
-                concreteSlab(registryLookup, output, ModBlocks.BLUE_CONCRETE_SLAB, Blocks.CONCRETE.blue());
-                concreteSlab(registryLookup, output, ModBlocks.BROWN_CONCRETE_SLAB, Blocks.CONCRETE.brown());
-                concreteSlab(registryLookup, output, ModBlocks.GREEN_CONCRETE_SLAB, Blocks.CONCRETE.green());
-                concreteSlab(registryLookup, output, ModBlocks.RED_CONCRETE_SLAB, Blocks.CONCRETE.red());
-                concreteSlab(registryLookup, output, ModBlocks.BLACK_CONCRETE_SLAB, Blocks.CONCRETE.black());
-
-                stonecutting(registryLookup, output, ModBlocks.WHITE_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.white()), 2, Blocks.CONCRETE.white());
-                stonecutting(registryLookup, output, ModBlocks.ORANGE_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.orange()), 2, Blocks.CONCRETE.orange());
-                stonecutting(registryLookup, output, ModBlocks.MAGENTA_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.magenta()), 2, Blocks.CONCRETE.magenta());
-                stonecutting(registryLookup, output, ModBlocks.LIGHT_BLUE_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.lightBlue()), 2, Blocks.CONCRETE.lightBlue());
-                stonecutting(registryLookup, output, ModBlocks.YELLOW_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.yellow()), 2, Blocks.CONCRETE.yellow());
-                stonecutting(registryLookup, output, ModBlocks.LIME_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.lime()), 2, Blocks.CONCRETE.lime());
-                stonecutting(registryLookup, output, ModBlocks.PINK_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.pink()), 2, Blocks.CONCRETE.pink());
-                stonecutting(registryLookup, output, ModBlocks.GRAY_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.gray()), 2, Blocks.CONCRETE.gray());
-                stonecutting(registryLookup, output, ModBlocks.LIGHT_GRAY_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.lightGray()), 2, Blocks.CONCRETE.lightGray());
-                stonecutting(registryLookup, output, ModBlocks.CYAN_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.cyan()), 2, Blocks.CONCRETE.cyan());
-                stonecutting(registryLookup, output, ModBlocks.PURPLE_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.purple()), 2, Blocks.CONCRETE.purple());
-                stonecutting(registryLookup, output, ModBlocks.BLUE_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.blue()), 2, Blocks.CONCRETE.blue());
-                stonecutting(registryLookup, output, ModBlocks.BROWN_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.brown()), 2, Blocks.CONCRETE.brown());
-                stonecutting(registryLookup, output, ModBlocks.GREEN_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.green()), 2, Blocks.CONCRETE.green());
-                stonecutting(registryLookup, output, ModBlocks.RED_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.red()), 2, Blocks.CONCRETE.red());
-                stonecutting(registryLookup, output, ModBlocks.BLACK_CONCRETE_SLAB, Ingredient.of(Blocks.CONCRETE.black()), 2, Blocks.CONCRETE.black());
-
-
-                // Stairs
-                concreteStairs(registryLookup, output, ModBlocks.WHITE_CONCRETE_STAIRS, Blocks.CONCRETE.white());
-                concreteStairs(registryLookup, output, ModBlocks.ORANGE_CONCRETE_STAIRS, Blocks.CONCRETE.orange());
-                concreteStairs(registryLookup, output, ModBlocks.MAGENTA_CONCRETE_STAIRS, Blocks.CONCRETE.magenta());
-                concreteStairs(registryLookup, output, ModBlocks.LIGHT_BLUE_CONCRETE_STAIRS, Blocks.CONCRETE.lightBlue());
-                concreteStairs(registryLookup, output, ModBlocks.YELLOW_CONCRETE_STAIRS, Blocks.CONCRETE.yellow());
-                concreteStairs(registryLookup, output, ModBlocks.LIME_CONCRETE_STAIRS, Blocks.CONCRETE.lime());
-                concreteStairs(registryLookup, output, ModBlocks.PINK_CONCRETE_STAIRS, Blocks.CONCRETE.pink());
-                concreteStairs(registryLookup, output, ModBlocks.GRAY_CONCRETE_STAIRS, Blocks.CONCRETE.gray());
-                concreteStairs(registryLookup, output, ModBlocks.LIGHT_GRAY_CONCRETE_STAIRS, Blocks.CONCRETE.lightGray());
-                concreteStairs(registryLookup, output, ModBlocks.CYAN_CONCRETE_STAIRS, Blocks.CONCRETE.cyan());
-                concreteStairs(registryLookup, output, ModBlocks.PURPLE_CONCRETE_STAIRS, Blocks.CONCRETE.purple());
-                concreteStairs(registryLookup, output, ModBlocks.BLUE_CONCRETE_STAIRS, Blocks.CONCRETE.blue());
-                concreteStairs(registryLookup, output, ModBlocks.BROWN_CONCRETE_STAIRS, Blocks.CONCRETE.brown());
-                concreteStairs(registryLookup, output, ModBlocks.GREEN_CONCRETE_STAIRS, Blocks.CONCRETE.green());
-                concreteStairs(registryLookup, output, ModBlocks.RED_CONCRETE_STAIRS, Blocks.CONCRETE.red());
-                concreteStairs(registryLookup, output, ModBlocks.BLACK_CONCRETE_STAIRS, Blocks.CONCRETE.black());
-
-                stonecutting(registryLookup, output, ModBlocks.WHITE_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.white()), 1, Blocks.CONCRETE.white());
-                stonecutting(registryLookup, output, ModBlocks.ORANGE_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.orange()), 1, Blocks.CONCRETE.orange());
-                stonecutting(registryLookup, output, ModBlocks.MAGENTA_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.magenta()), 1, Blocks.CONCRETE.magenta());
-                stonecutting(registryLookup, output, ModBlocks.LIGHT_BLUE_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.lightBlue()), 1, Blocks.CONCRETE.lightBlue());
-                stonecutting(registryLookup, output, ModBlocks.YELLOW_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.yellow()), 1, Blocks.CONCRETE.yellow());
-                stonecutting(registryLookup, output, ModBlocks.LIME_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.lime()), 1, Blocks.CONCRETE.lime());
-                stonecutting(registryLookup, output, ModBlocks.PINK_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.pink()), 1, Blocks.CONCRETE.pink());
-                stonecutting(registryLookup, output, ModBlocks.GRAY_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.gray()), 1, Blocks.CONCRETE.gray());
-                stonecutting(registryLookup, output, ModBlocks.LIGHT_GRAY_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.lightGray()), 1, Blocks.CONCRETE.lightGray());
-                stonecutting(registryLookup, output, ModBlocks.CYAN_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.cyan()), 1, Blocks.CONCRETE.cyan());
-                stonecutting(registryLookup, output, ModBlocks.PURPLE_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.purple()), 1, Blocks.CONCRETE.purple());
-                stonecutting(registryLookup, output, ModBlocks.BLUE_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.blue()), 1, Blocks.CONCRETE.blue());
-                stonecutting(registryLookup, output, ModBlocks.BROWN_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.brown()), 1, Blocks.CONCRETE.brown());
-                stonecutting(registryLookup, output, ModBlocks.GREEN_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.green()), 1, Blocks.CONCRETE.green());
-                stonecutting(registryLookup, output, ModBlocks.RED_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.red()), 1, Blocks.CONCRETE.red());
-                stonecutting(registryLookup, output, ModBlocks.BLACK_CONCRETE_STAIRS, Ingredient.of(Blocks.CONCRETE.black()), 1, Blocks.CONCRETE.black());
-
 
                 // Walls
                 concreteWall(registryLookup, output, ModBlocks.WHITE_CONCRETE_WALL, Blocks.CONCRETE.white());
@@ -237,29 +168,6 @@ public class ModRecipeProvider extends FabricRecipeProvider
                 concreteButton(registryLookup, output, ModBlocks.GREEN_CONCRETE_BUTTON, Blocks.CONCRETE.green());
                 concreteButton(registryLookup, output, ModBlocks.RED_CONCRETE_BUTTON, Blocks.CONCRETE.red());
                 concreteButton(registryLookup, output, ModBlocks.BLACK_CONCRETE_BUTTON, Blocks.CONCRETE.black());
-
-            }
-
-            private void concreteSlab(HolderLookup.RegistryLookup<Item> registryLookup, RecipeOutput output, ItemLike slab, ItemLike ingredient)
-            {
-                ShapedRecipeBuilder.shaped(registryLookup, RecipeCategory.BUILDING_BLOCKS, slab, 6)
-                        .define('#', ingredient)
-                        .pattern("###")
-                        .group("concrete_slab")
-                        .unlockedBy("has_concrete", has(ingredient))
-                        .save(output);
-            }
-
-            private void concreteStairs(HolderLookup.RegistryLookup<Item> registryLookup, RecipeOutput output, ItemLike stairs, ItemLike ingredient)
-            {
-                ShapedRecipeBuilder.shaped(registryLookup, RecipeCategory.BUILDING_BLOCKS, stairs, 4)
-                        .define('#', ingredient)
-                        .pattern("#  ")
-                        .pattern("## ")
-                        .pattern("###")
-                        .group("concrete_stairs")
-                        .unlockedBy("has_concrete", has(ingredient))
-                        .save(output);
             }
 
             private void concreteWall(HolderLookup.RegistryLookup<Item> registryLookup, RecipeOutput output, ItemLike wall, ItemLike ingredient)

@@ -38,14 +38,6 @@ public class ModModelProvider extends FabricModelProvider
     public void generateBlockStateModels(BlockModelGenerators blockModels)
     {
         BuiltInRegistries.BLOCK.stream().filter((block) -> BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(MoreConcrete.MOD_ID))
-                .filter(predicate -> predicate instanceof SlabBlock)
-                .forEach((block) -> this.slabBlock(blockModels, block));
-
-        BuiltInRegistries.BLOCK.stream().filter((block) -> BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(MoreConcrete.MOD_ID))
-                .filter(predicate -> predicate instanceof StairBlock)
-                .forEach((block) -> this.stairsBlock(blockModels, block));
-
-        BuiltInRegistries.BLOCK.stream().filter((block) -> BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals(MoreConcrete.MOD_ID))
                 .filter(predicate -> predicate instanceof WallBlock)
                 .forEach((block) -> this.wallBlock(blockModels, block));
 
@@ -73,36 +65,6 @@ public class ModModelProvider extends FabricModelProvider
     @Override
     public void generateItemModels(ItemModelGenerators itemModelGenerators)
     {
-    }
-
-    public void slabBlock(BlockModelGenerators blockModels, Block slab)
-    {
-        Identifier id = Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(slab));
-        String parent = id.getPath().replace("_slab", "");
-        Identifier parentTexture = Identifier.withDefaultNamespace("block/" + parent);
-
-        TextureMapping textureMapping = new TextureMapping().put(TextureSlot.BOTTOM, new Material(parentTexture)).put(TextureSlot.TOP, new Material(parentTexture)).put(TextureSlot.SIDE, new Material(parentTexture));
-        MultiVariant slabBottomModel = BlockModelGenerators.plainVariant(ModelTemplates.SLAB_BOTTOM.create(slab, textureMapping, blockModels.modelOutput));
-        MultiVariant slabTopModel = BlockModelGenerators.plainVariant(ModelTemplates.SLAB_TOP.create(slab, textureMapping, blockModels.modelOutput));
-        blockModels.blockStateOutput.accept(BlockModelGenerators.createSlab(slab, slabBottomModel, slabTopModel, BlockModelGenerators.plainVariant(parentTexture)));
-
-        blockModels.itemModelOutput.accept(slab.asItem(), new CuboidItemModelWrapper.Unbaked(this.blockStateLocation(id), Optional.empty(), List.of()));
-    }
-
-    public void stairsBlock(BlockModelGenerators blockModels, Block stairs)
-    {
-        Identifier id = Objects.requireNonNull(BuiltInRegistries.BLOCK.getKey(stairs));
-        String parent = id.getPath().replace("_stairs", "");
-        Identifier parentTexture = Identifier.withDefaultNamespace("block/" + parent);
-
-        TextureMapping textureMapping = new TextureMapping().put(TextureSlot.BOTTOM, new Material(parentTexture)).put(TextureSlot.SIDE, new Material(parentTexture)).put(TextureSlot.TOP, new Material(parentTexture));
-        MultiVariant stairsInnerModel = BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_INNER.create(stairs, textureMapping, blockModels.modelOutput));
-        Identifier stairsStraightModelLoc = ModelTemplates.STAIRS_STRAIGHT.create(stairs, textureMapping, blockModels.modelOutput);
-        MultiVariant stairsStraightModel = BlockModelGenerators.plainVariant(stairsStraightModelLoc);
-        MultiVariant stairsOuterModel = BlockModelGenerators.plainVariant(ModelTemplates.STAIRS_OUTER.create(stairs, textureMapping, blockModels.modelOutput));
-        blockModels.blockStateOutput.accept(BlockModelGenerators.createStairs(stairs, stairsInnerModel, stairsStraightModel, stairsOuterModel));
-
-        blockModels.itemModelOutput.accept(stairs.asItem(), new CuboidItemModelWrapper.Unbaked(stairsStraightModelLoc, Optional.empty(), List.of()));
     }
 
     public void wallBlock(BlockModelGenerators blockModels, Block wall)

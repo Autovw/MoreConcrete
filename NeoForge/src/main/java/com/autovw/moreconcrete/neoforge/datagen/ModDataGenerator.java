@@ -5,6 +5,8 @@ import com.autovw.moreconcrete.neoforge.datagen.providers.ModBlockTagsProvider;
 import com.autovw.moreconcrete.neoforge.datagen.providers.ModLootTableProvider;
 import com.autovw.moreconcrete.neoforge.datagen.providers.ModRecipeProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
 import net.neoforged.api.distmarker.Dist;
@@ -32,12 +34,16 @@ public class ModDataGenerator
     {
         DataGenerator generator = event.getGenerator();
         PackOutput packOutput = generator.getPackOutput();
-        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
+        CompletableFuture<HolderLookup.Provider> lookupProvider = event.getReloadableLookupProvider();
 
         // server
         event.addProvider(new ModBlockTagsProvider(packOutput, lookupProvider, MOD_ID));
-        event.addProvider(new ModRecipeProvider.Runner(packOutput, lookupProvider));
-        event.addProvider(new ModLootTableProvider(packOutput, lookupProvider));
+
+        event.createReloadableRegistryObjects(
+                new RegistrySetBuilder()
+                        .add(Registries.LOOT_TABLE, ModLootTableProvider.create())
+                        .add(ModRecipeProvider.create())
+        );
 
         // client
         event.addProvider(new ModModelProvider(packOutput, MOD_ID));

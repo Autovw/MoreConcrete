@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "moreconcrete:black_concrete_button"
+        "recipes": "moreconcrete:black_concrete_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

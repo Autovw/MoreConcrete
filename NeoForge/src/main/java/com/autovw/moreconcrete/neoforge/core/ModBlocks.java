@@ -25,42 +25,6 @@ public final class ModBlocks
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MoreConcrete.MOD_ID);
     public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(MoreConcrete.MOD_ID);
 
-    // Slabs
-    public static final DeferredBlock<Block> WHITE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.white());
-    public static final DeferredBlock<Block> ORANGE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.orange());
-    public static final DeferredBlock<Block> MAGENTA_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.magenta());
-    public static final DeferredBlock<Block> LIGHT_BLUE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.lightBlue());
-    public static final DeferredBlock<Block> YELLOW_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.yellow());
-    public static final DeferredBlock<Block> LIME_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.lime());
-    public static final DeferredBlock<Block> PINK_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.pink());
-    public static final DeferredBlock<Block> GRAY_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.gray());
-    public static final DeferredBlock<Block> LIGHT_GRAY_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.lightGray());
-    public static final DeferredBlock<Block> CYAN_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.cyan());
-    public static final DeferredBlock<Block> PURPLE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.purple());
-    public static final DeferredBlock<Block> BLUE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.blue());
-    public static final DeferredBlock<Block> BROWN_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.brown());
-    public static final DeferredBlock<Block> GREEN_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.green());
-    public static final DeferredBlock<Block> RED_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.red());
-    public static final DeferredBlock<Block> BLACK_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.black());
-
-    // Stairs
-    public static final DeferredBlock<Block> WHITE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.white());
-    public static final DeferredBlock<Block> ORANGE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.orange());
-    public static final DeferredBlock<Block> MAGENTA_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.magenta());
-    public static final DeferredBlock<Block> LIGHT_BLUE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.lightBlue());
-    public static final DeferredBlock<Block> YELLOW_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.yellow());
-    public static final DeferredBlock<Block> LIME_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.lime());
-    public static final DeferredBlock<Block> PINK_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.pink());
-    public static final DeferredBlock<Block> GRAY_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.gray());
-    public static final DeferredBlock<Block> LIGHT_GRAY_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.lightGray());
-    public static final DeferredBlock<Block> CYAN_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.cyan());
-    public static final DeferredBlock<Block> PURPLE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.purple());
-    public static final DeferredBlock<Block> BLUE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.blue());
-    public static final DeferredBlock<Block> BROWN_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.brown());
-    public static final DeferredBlock<Block> GREEN_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.green());
-    public static final DeferredBlock<Block> RED_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.red());
-    public static final DeferredBlock<Block> BLACK_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.black());
-
     // Walls
     public static final DeferredBlock<Block> WHITE_CONCRETE_WALL = registerWall(Blocks.CONCRETE.white());
     public static final DeferredBlock<Block> ORANGE_CONCRETE_WALL = registerWall(Blocks.CONCRETE.orange());
@@ -190,18 +154,6 @@ public final class ModBlocks
         DeferredBlock<Block> block = BLOCKS.register(name, blockSupplier);
         ITEMS.register(name, () -> new BlockItem(block.get(), itemProperties));
         return block;
-    }
-
-    private static DeferredBlock<Block> registerSlab(Block parent)
-    {
-        BlockBehaviour.Properties blockProperties = BlockBehaviour.Properties.ofFullCopy(parent);
-        return createRegistry(parent, "slab", () -> new SlabBlock(blockProperties), blockProperties, new Item.Properties());
-    }
-
-    private static DeferredBlock<Block> registerStair(Block parent)
-    {
-        BlockBehaviour.Properties blockProperties = BlockBehaviour.Properties.ofFullCopy(parent);
-        return createRegistry(parent, "stairs", () ->  new StairBlock(parent.defaultBlockState(), blockProperties), blockProperties, new Item.Properties());
     }
 
     private static DeferredBlock<Block> registerWall(Block parent)

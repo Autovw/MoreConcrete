@@ -22,48 +22,6 @@ public class ModBlockTagsProvider extends BlockTagsProvider
     @Override
     protected void addTags(HolderLookup.Provider registries)
     {
-        // Slabs
-        tag(ModTags.MOD_SLABS)
-                .add(ModBlocks.WHITE_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.ORANGE_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.MAGENTA_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.LIGHT_BLUE_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.YELLOW_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.LIME_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.PINK_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.GRAY_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.LIGHT_GRAY_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.CYAN_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.PURPLE_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.BLUE_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.BROWN_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.GREEN_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.RED_CONCRETE_SLAB.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.BLACK_CONCRETE_SLAB.get().builtInRegistryHolder().getKey());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.MOD_SLABS);
-        tag(BlockTags.SLABS).addTag(ModTags.MOD_SLABS);
-
-        // Stairs
-        tag(ModTags.MOD_STAIRS)
-                .add(ModBlocks.WHITE_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.ORANGE_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.MAGENTA_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.LIGHT_BLUE_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.YELLOW_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.LIME_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.PINK_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.GRAY_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.LIGHT_GRAY_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.CYAN_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.PURPLE_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.BLUE_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.BROWN_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.GREEN_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.RED_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey())
-                .add(ModBlocks.BLACK_CONCRETE_STAIRS.get().builtInRegistryHolder().getKey());
-        tag(BlockTags.MINEABLE_WITH_PICKAXE).addTag(ModTags.MOD_STAIRS);
-        tag(BlockTags.STAIRS).addTag(ModTags.MOD_STAIRS);
-
         // Walls
         tag(ModTags.MOD_WALLS)
                 .add(ModBlocks.WHITE_CONCRETE_WALL.get().builtInRegistryHolder().getKey())

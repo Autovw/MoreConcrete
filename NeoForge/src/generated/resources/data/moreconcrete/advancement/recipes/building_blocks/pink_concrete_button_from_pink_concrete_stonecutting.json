@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "moreconcrete:pink_concrete_button_from_pink_concrete_stonecutting"
+        "recipes": "moreconcrete:pink_concrete_button_from_pink_concrete_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

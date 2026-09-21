@@ -1,6 +1,7 @@
 package com.autovw.moreconcrete.neoforge;
 
 import com.autovw.moreconcrete.common.MoreConcrete;
+import com.autovw.moreconcrete.neoforge.core.ModAliases;
 import com.autovw.moreconcrete.neoforge.core.ModBlocks;
 import com.mojang.logging.LogUtils;
 import net.neoforged.bus.api.IEventBus;
@@ -22,6 +23,7 @@ public class MoreConcreteNeoForge
 
         bus.addListener(this::commonSetup);
 
+        ModAliases.init();
         ModBlocks.ITEMS.register(bus);
         ModBlocks.BLOCKS.register(bus);
         MoreConcreteTab.TABS.register(bus);

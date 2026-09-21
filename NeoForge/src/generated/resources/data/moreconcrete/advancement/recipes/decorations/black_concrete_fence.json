@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "moreconcrete:black_concrete_fence"
+        "recipes": "moreconcrete:black_concrete_fence"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

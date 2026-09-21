@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "moreconcrete:cyan_concrete_button"
+        "recipes": "moreconcrete:cyan_concrete_button"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

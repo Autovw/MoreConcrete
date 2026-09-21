@@ -9,7 +9,7 @@ version="${mod_version}"
 displayName="More Concrete"
 updateJSONURL="https://raw.githubusercontent.com/Autovw/ModUpdates/main/moreconcrete/update.json"
 displayURL="https://github.com/Autovw/MoreConcrete/wiki"
-logoFile="more_concrete_banner.png"
+bannerFile="more_concrete_banner.png"
 #credits=""
 authors="Autovw"
 description='''
@@ -19,13 +19,13 @@ A simple mod that adds more concrete variants into Minecraft!
 [[dependencies.moreconcrete]]
     modId="neoforge"
     type="required"
-    versionRange="[26.2.0.0-beta,)"
+    versionRange="[26.3.0.0-beta,)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.moreconcrete]]
     modId="minecraft"
     type="required"
-    versionRange="[26.2]"
+    versionRange="[26.3]"
     ordering="NONE"
     side="BOTH"
 

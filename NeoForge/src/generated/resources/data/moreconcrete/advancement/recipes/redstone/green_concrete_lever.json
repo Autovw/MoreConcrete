@@ -23,7 +23,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "moreconcrete:green_concrete_lever"
+        "recipes": "moreconcrete:green_concrete_lever"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "moreconcrete:brown_concrete_wall_from_brown_concrete_stonecutting"
+        "recipes": "moreconcrete:brown_concrete_wall_from_brown_concrete_stonecutting"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

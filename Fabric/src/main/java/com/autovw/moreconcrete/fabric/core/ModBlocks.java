@@ -25,42 +25,6 @@ public final class ModBlocks
     {
     }
 
-    // Slabs
-    public static final Block WHITE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.white());
-    public static final Block ORANGE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.orange());
-    public static final Block MAGENTA_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.magenta());
-    public static final Block LIGHT_BLUE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.lightBlue());
-    public static final Block YELLOW_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.yellow());
-    public static final Block LIME_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.lime());
-    public static final Block PINK_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.pink());
-    public static final Block GRAY_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.gray());
-    public static final Block LIGHT_GRAY_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.lightGray());
-    public static final Block CYAN_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.cyan());
-    public static final Block PURPLE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.purple());
-    public static final Block BLUE_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.blue());
-    public static final Block BROWN_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.brown());
-    public static final Block GREEN_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.green());
-    public static final Block RED_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.red());
-    public static final Block BLACK_CONCRETE_SLAB = registerSlab(Blocks.CONCRETE.black());
-
-    // Stairs
-    public static final Block WHITE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.white());
-    public static final Block ORANGE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.orange());
-    public static final Block MAGENTA_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.magenta());
-    public static final Block LIGHT_BLUE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.lightBlue());
-    public static final Block YELLOW_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.yellow());
-    public static final Block LIME_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.lime());
-    public static final Block PINK_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.pink());
-    public static final Block GRAY_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.gray());
-    public static final Block LIGHT_GRAY_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.lightGray());
-    public static final Block CYAN_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.cyan());
-    public static final Block PURPLE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.purple());
-    public static final Block BLUE_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.blue());
-    public static final Block BROWN_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.brown());
-    public static final Block GREEN_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.green());
-    public static final Block RED_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.red());
-    public static final Block BLACK_CONCRETE_STAIRS = registerStair(Blocks.CONCRETE.black());
-
     // Walls
     public static final Block WHITE_CONCRETE_WALL = registerWall(Blocks.CONCRETE.white());
     public static final Block ORANGE_CONCRETE_WALL = registerWall(Blocks.CONCRETE.orange());
@@ -186,18 +150,6 @@ public final class ModBlocks
         // Register block item
         Registry.register(BuiltInRegistries.ITEM, itemKey, new BlockItem(block, itemProperties));
         return block;
-    }
-
-    private static Block registerSlab(Block parent)
-    {
-        BlockBehaviour.Properties blockProperties = BlockBehaviour.Properties.ofFullCopy(parent);
-        return createRegistry(parent, "slab", () -> new SlabBlock(blockProperties), blockProperties, new Item.Properties());
-    }
-
-    private static Block registerStair(Block parent)
-    {
-        BlockBehaviour.Properties blockProperties = BlockBehaviour.Properties.ofFullCopy(parent);
-        return createRegistry(parent, "stairs", () ->  new StairBlock(parent.defaultBlockState(), blockProperties), blockProperties, new Item.Properties());
     }
 
     private static Block registerWall(Block parent)

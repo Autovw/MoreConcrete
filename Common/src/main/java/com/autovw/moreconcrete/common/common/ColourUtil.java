@@ -33,7 +33,8 @@ public final class ColourUtil
 
     public static Stream<Block> sortConcreteTab(Stream<Block> blockStream)
     {
-        return Stream.concat(Blocks.CONCRETE.asList().stream(), blockStream).sorted(Comparator.comparing((Block block) -> {
+        return Stream.concat(Blocks.CONCRETE.asList().stream(), Stream.concat(Blocks.CONCRETE_SLAB.asList().stream(), Stream.concat(Blocks.CONCRETE_STAIRS.asList().stream(), blockStream)))
+                .sorted(Comparator.comparing((Block block) -> {
                     BlockData data = ColourUtil.parseBlockData(BuiltInRegistries.BLOCK.getKey(block).getPath());
                     return data.colour().getDisplayPos();
                 })
@@ -41,6 +42,16 @@ public final class ColourUtil
                     BlockData data = ColourUtil.parseBlockData(BuiltInRegistries.BLOCK.getKey(block).getPath());
                     return data.blockType().getDisplayPos();
                 }));
+    }
+
+    public static List<String> getBlocksByType(BlockType type)
+    {
+        List<String> colours = new ArrayList<>();
+        for (Colour colour : Colour.values())
+        {
+            colours.add(colour.toString().toLowerCase(Locale.ROOT) + "_concrete_" +  type.toString().toLowerCase(Locale.ROOT));
+        }
+        return colours;
     }
 
     private static BlockData parseBlockData(String blockData)

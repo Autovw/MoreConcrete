@@ -23,7 +23,7 @@ public final class MoreConcreteTab
     static final DeferredRegister<CreativeModeTab> TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MoreConcrete.MOD_ID);
     static final DeferredHolder<CreativeModeTab, CreativeModeTab> TAB = TABS.register("tab", () -> CreativeModeTab.builder()
             .title(Component.translatable("itemGroup." + MoreConcrete.MOD_ID + ".tab"))
-            .icon(ModBlocks.LIGHT_BLUE_CONCRETE_STAIRS::toStack)
+            .icon(ModBlocks.LIGHT_BLUE_CONCRETE_WALL::toStack)
             .build());
 
     private MoreConcreteTab()

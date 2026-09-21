@@ -24,7 +24,7 @@ public final class MoreConcreteTab
     {
         ResourceKey<CreativeModeTab> tab = ResourceKey.create(Registries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(MoreConcrete.MOD_ID, "tab"));
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, tab, FabricCreativeModeTab.builder()
-                        .icon(ModBlocks.LIGHT_BLUE_CONCRETE_STAIRS.asItem()::getDefaultInstance)
+                        .icon(ModBlocks.LIGHT_BLUE_CONCRETE_WALL.asItem()::getDefaultInstance)
                         .title(Component.translatable("itemGroup." + MoreConcrete.MOD_ID + ".tab"))
                         .build());
 

@@ -1,6 +1,7 @@
 package com.autovw.moreconcrete.fabric;
 
 import com.autovw.moreconcrete.common.MoreConcrete;
+import com.autovw.moreconcrete.fabric.core.ModAliases;
 import com.autovw.moreconcrete.fabric.core.ModBlocks;
 import com.mojang.logging.LogUtils;
 import net.fabricmc.api.ModInitializer;
@@ -18,6 +19,7 @@ public class MoreConcreteFabric implements ModInitializer
     {
         MoreConcrete.init(FabricPlatformHelper.getInstance());
 
+        ModAliases.init();
         ModBlocks.init();
         MoreConcreteTab.init();
     }
