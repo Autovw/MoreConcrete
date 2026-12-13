@@ -9,6 +9,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.WoodType;
@@ -173,19 +174,19 @@ public final class ModBlocks
 
     private static Block registerFence(Block parent)
     {
-        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(parent.defaultMapColor()).forceSolidOn().requiresCorrectToolForDrops().strength(2.0F, 3.0F).sound(SoundType.STONE);
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(parent.defaultMapColor()).forceSolidOn().requiresCorrectToolForDrops().strength(2.0F, 3.0F).sound(BlockSoundSets.STONE);
         return createRegistry(parent, "fence", () -> new FenceBlock(properties), properties, new Item.Properties());
     }
 
     private static Block registerFenceGate(Block parent)
     {
-        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(parent.defaultMapColor()).forceSolidOn().requiresCorrectToolForDrops().strength(2.0F, 3.0F).sound(SoundType.STONE);
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().mapColor(parent.defaultMapColor()).forceSolidOn().requiresCorrectToolForDrops().strength(2.0F, 3.0F).sound(BlockSoundSets.STONE);
         return createRegistry(parent, "fence_gate", () -> new FenceGateBlock(WoodType.WARPED, properties), properties, new Item.Properties());
     }
 
     private static Block registerButton(Block parent)
     {
-        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().noCollision().strength(0.5f).sound(SoundType.STONE);
+        BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().noCollision().strength(0.5f).sound(BlockSoundSets.STONE);
         return createRegistry(parent, "button", () -> new ButtonBlock(BlockSetType.STONE, 20, properties), properties, new Item.Properties());
     }
 }
