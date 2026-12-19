@@ -19,13 +19,13 @@ A simple mod that adds more concrete variants into Minecraft!
 [[dependencies.moreconcrete]]
     modId="neoforge"
     type="required"
-    versionRange="[26.4.0.17-beta,)"
+    versionRange="[26.4.1.0-beta,)"
     ordering="NONE"
     side="BOTH"
 [[dependencies.moreconcrete]]
     modId="minecraft"
     type="required"
-    versionRange="[26.4]"
+    versionRange="[26.4.1]"
     ordering="NONE"
     side="BOTH"
 

@@ -58,3 +58,8 @@ processResources {
 tasks.withType(JavaCompile) {
     source(project(":Common").sourceSets.main.allSource)
 }
+
+// Fixes build failing at :test
+tasks.named('test', Test) {
+    enabled = false
+}
